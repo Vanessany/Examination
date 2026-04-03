@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examination</title>
+  <!-- Aframe -->
+   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+   <script src="https://unpkg.com/aframe-extras@6.1.1/dist/aframe-extras.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/gh/n5ro/aframe-physics-system@v4.0.1/dist/aframe-physics-system.min.js"></script>
+   <style>
+#controls-ui {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  font-family: Arial, sans-serif;
+  z-index: 9999;
+  font-size: 14px;
+}
+#controls-ui h3 {
+  margin: 0 0 5px 0;
+  font-size: 16px;
+}
+#controls-ui p {
+  margin: 2px 0;
+}
+</style>
+</head>
+<body>
+  <div id="controls-ui">
+  <h3>Controls</h3>
+  <p>W → Move Backward</p>
+  <p>S → Move Forward</p>
+  <p>A → Move Right</p>
+  <p>D → Move Left</p>
+  <p>Space → Move Up</p>
+  <p>Shift → Move Down</p>
+</div>
+  <a-scene>
+
+    <!-- Asset Management System -->
+      <a-assets>
+        <a-asset-item id="house" src="models_compressed/house.glb"></a-asset-item>
+        <a-asset-item id="tv" src="models_compressed/tv.glb"></a-asset-item>
+        <a-asset-item id="couch" src="models_compressed/couch.glb"></a-asset-item>
+        <a-asset-item id="kitchen" src="models_compressed/kitchen.glb"></a-asset-item>
+        <a-asset-item id="dining" src="models_compressed/dining.glb"></a-asset-item>
+        <a-asset-item id="office" src="models_compressed/office.glb"></a-asset-item>
+        <a-asset-item id="teacups" src="models_compressed/teacups.glb"></a-asset-item>
+        <a-asset-item id="map" src="models_compressed/map.glb"></a-asset-item>
+        <a-asset-item id="bookshelf1" src="models_compressed/bookshelf1.glb"></a-asset-item>
+        <a-asset-item id="bookshelf2" src="models_compressed/bookshelf2.glb"></a-asset-item>
+        <a-asset-item id="kiddie_couch" src="models_compressed/kiddie_couch.glb"></a-asset-item>
+        <a-asset-item id="chair" src="models_compressed/chair.glb"></a-asset-item>
+        <a-asset-item id="modern_bathroom" src="models_compressed/modern_bathroom.glb"></a-asset-item>
+        <a-asset-item id="bedroom" src="models_compressed/bedroom.glb"></a-asset-item>
+        <a-asset-item id="car" src="models_compressed/car.glb"></a-asset-item>
+        <a-asset-item id="Carpet" src="models_compressed/Carpet.glb"></a-asset-item>
+        <a-asset-item id="studyroom" src="models_compressed/study_room.glb"></a-asset-item>
+      
+      </a-assets>
+
+      <!-- Floor under the house -->
+<a-plane 
+  id="house-floor" scale="2.11 2 1.69"
+  position="36 -1.11315 -22"   
+  rotation="-90 0 0"     
+  width="50"             
+  height="50"            
+  color="#e0e0e0"        
+  shadow                 
+></a-plane>
+
+
+
+      <!-- house -->
+        <a-entity gltf-model="#house" id="house-live" scale="1 1 1"></a-entity>
+
+        <!-- Pool water inside house -->
+<a-plane
+  id="pool-water"
+  scale="0.99 0.58 3.04"
+  position="41.50242 0.01337 -16.50977"  
+  rotation="-90 0 0"
+  width="6"
+  height="6"
+  color="#29B6F6"
+  opacity="0.85"
+  material="emissive: #29B6F6; emissiveIntensity: 0.6"
+  animation__position="property: position; to: 41.50242 0.05 -16.50977; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine"
+  animation__color="property: color; to: #0288D1; dir: alternate; loop: true; dur: 2000">
+</a-plane>
+        <!-- tv -->
+          <a-entity gltf-model="url(models_compressed/tv.glb)" id="tv-live" rotation="0 -90 0" position="34.1874 0.6221 -28.18831" scale="0.07 0.09 0.05"></a-entity>
+
+
+          <!-- Couch -->
+            <a-entity gltf-model="#couch" id="couch-live" position="30.84886 0.63 -26.3743" rotation="0 -90 0" scale="0.01 0.009 0.008"></a-entity>
+
+
+            <!-- Kitchen -->
+            <a-entity gltf-model="#kitchen" id="kitchen-live" position="32.13642 0.63 -24.03513" rotation="0 -90 0" scale="0.019 0.03 0.03"></a-entity>
+            
+            <!-- Dining Room -->
+              <a-entity gltf-model="#dining" id="dining-live" position="33.45426 0.66787 -19.29376" rotation="0 0 0" scale="1.13 0.799 1.138"></a-entity> 
+
+                <!-- Office -->
+                  <a-entity gltf-model="#office" id="office-live" position="40.32864 0.63136 -21.22249" rotation="0 270 0" scale="0.47 0.549 0.87"></a-entity>
+
+                  <!-- Teacups -->
+                    <a-entity gltf-model="#teacups" id="teacups-live" position="33.5515 1.50366 -21.55197" rotation="0 0 0" scale="1.38 0.849 1.188"></a-entity>
+
+                  <!-- Map -->
+                    <a-entity gltf-model="#map" id="map-live" position="39.80588 1.73508 -28.40138" rotation="0 0 0" scale="0.34 0.329 0.408"></a-entity>
+
+                    <!-- Bookshelf1 -->
+                      <a-entity gltf-model="#bookshelf1" id="bookshelf1-live" position="38.61013 0.63864 -26.23218" rotation="0 90 0" scale="1.07 0.939 0.798"></a-entity>
+
+                      <!-- Bookshelf2 -->
+                        <a-entity gltf-model="#bookshelf2" id="bookshelf2-live" position="44.49514 0.65095 -26.72083" rotation="0 -90 0" scale="0.93 0.519 1.098"></a-entity>
+
+                      
+                            <!-- Kiddie Couch -->
+                              <a-entity gltf-model="#kiddie_couch" id="kiddie_couch-live" position="40.03389 0.64985 -27.20035" rotation="0 45.11870749316694 0" scale="2.44 1.279 1.658"></a-entity>
+
+                              
+                                <!-- Chair -->
+                        <a-entity gltf-model="#chair" id="chair-live" position="42.89182 0.674 -25.34773" rotation="0 -133.20409300098945 0" scale="1.99 0.909 0.98"></a-entity>
+
+                                <!-- Modern Bathroom -->
+                        <a-entity gltf-model="#modern_bathroom" id="modern_bathroom-live" position="38.76335 5.15303 -27.95047" rotation="0 270 0" scale="0.72 0.989 0.86"></a-entity>
+
+                        <!-- Bedroom -->
+                        <a-entity gltf-model="#bedroom" id="bedroom-live" position="31.04189 5.90655 -21.79272" rotation="0 0 0" scale="1.46 0.969 0.94"></a-entity>
+
+                        <!-- Car -->
+                        <a-entity gltf-model="#car" id="car-live" position="43.69251 0.07022 -14.30716" rotation="0 270 0" scale="0.73 0.829 0.79"></a-entity>  
+
+                        <!-- Carpet -->
+                        <a-entity gltf-model="#Carpet" id="Carpet-live" position="41.95475 0.68522 -26.57303" rotation="0 270 0" scale="2.02 4.069 1.43"></a-entity> 
+                        
+                        <!-- Study Room -->
+                        <a-entity gltf-model="#studyroom" id="studyroom-live" position="30.19509 4.73199 -30.38479" rotation="0 0 0" scale="1.46 0.969 0.94"></a-entity>
+                        <!-- CAMERA - outside the house -->
+                       <a-entity id="camera" camera look-controls position="36 1.6 -7"></a-entity>
+</a-entity>
+                        <!-- **Day/Night cycle code goes here** -->
+  <!-- Day/Night Cycle -->
+<a-entity light="type: ambient; color: #ffffff; intensity: 0.5"></a-entity>
+<a-entity id="sun" light="type: directional; color: #ffffff; intensity: 1" position="0 10 0" rotation="-45 0 0"></a-entity>
+<a-entity id="moon" light="type: directional; color: #a0c4ff; intensity: 0.2" position="0 10 0" rotation="45 0 0"></a-entity>
+<a-sky id="sky" color="#87CEEB"></a-sky>
+
+<script>
+AFRAME.registerComponent('smooth-day-night', {
+  init: function () {
+    const sun = document.getElementById('sun');
+    const moon = document.getElementById('moon');
+    const sky = document.getElementById('sky');
+    let time = 6; // 6 AM
+
+    const dayColors = {
+      day: [135, 206, 235],  // blue sky
+      night: [0, 0, 10]      // black night
+    };
+
+    function lerpColor(a, b, t) {
+      return a.map((val, i) => val + (b[i] - val) * t);
+    }
+
+    function rgbToHex(rgb) {
+      return '#' + rgb.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+    }
+
+    setInterval(() => {
+      time += 0.02; // advances 0.02 hr per tick (50ms)
+      if (time >= 24) time = 0;
+
+      // Determine if day or night
+      let color;
+      if (time >= 6 && time < 18) {
+        // Day: 6 AM → 6 PM
+        color = lerpColor(dayColors.night, dayColors.day, (time - 6) / 12);
+      } else {
+        // Night: 6 PM → 6 AM
+        color = lerpColor(dayColors.day, dayColors.night, (time < 6 ? time + 6 : time - 18) / 12);
+      }
+
+      sky.setAttribute('color', rgbToHex(color));
+
+      // Rotate sun & moon
+      const sunAngle = (time / 24) * 360 - 90;
+      sun.setAttribute('rotation', `${sunAngle} -45 0`);
+      sun.setAttribute('light', 'intensity', time >= 6 && time < 18 ? 1 : 0);
+      moon.setAttribute('light', 'intensity', (time < 6 || time >= 18) ? 0.2 : 0);
+
+    }, 50); // 50ms per tick
+  }
+});
+
+document.querySelector('a-scene').setAttribute('smooth-day-night', '');
+</script>
+
+<!-- Fly-free script -->
+<script>
+AFRAME.registerComponent('fly-camera', {
+  init: function () {
+    const el = this.el;
+    const speed = 0.2;
+    const direction = new THREE.Vector3();
+    const strafe = new THREE.Vector3();
+
+    window.addEventListener('keydown', (e) => {
+      const pos = el.getAttribute('position');
+
+      // Forward direction
+      el.object3D.getWorldDirection(direction);
+      direction.y = 0; // ignore vertical tilt for horizontal movement
+
+      // Strafe direction (perpendicular to forward)
+      strafe.copy(el.object3D.up).cross(direction);
+
+      switch (e.code) {
+        case 'KeyW': // forward
+          pos.x += direction.x * speed;
+          pos.z += direction.z * speed;
+          break;
+        case 'KeyS': // backward
+          pos.x -= direction.x * speed;
+          pos.z -= direction.z * speed;
+          break;
+        case 'KeyA': // left
+          pos.x -= strafe.x * speed;
+          pos.z -= strafe.z * speed;
+          break;
+        case 'KeyD': // right
+          pos.x += strafe.x * speed;
+          pos.z += strafe.z * speed;
+          break;
+        case 'Space': // up
+          pos.y += speed;
+          break;
+        case 'ShiftLeft': // down
+          pos.y -= speed;
+          break;
+      }
+
+      el.setAttribute('position', pos);
+    });
+  }
+});
+
+document.querySelector('#camera').setAttribute('fly-camera', '');
+</script>
+
+<script>
+AFRAME.registerComponent('lazy-load-models', {
+  init: function () {
+    const scene = this.el;
+
+    // List of non-essential models to lazy-load
+    const lazyModels = [
+      'office-live',
+      'modern_bathroom-live',
+      'dining-live',
+      'teacups-live',
+      'map-live',
+      'bookshelf1-live',
+      'bookshelf2-live',
+      'kiddie_couch-live',
+      'chair-live',
+      'car-live',
+      'Carpet-live',
+      'studyroom-live'
+    ];
+
+    // Hide them initially
+    lazyModels.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute('visible', 'false');
+    });
+
+    // Load them progressively
+    setTimeout(() => {
+      lazyModels.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('visible', 'true');
+      });
+    }, 1000); // start loading after 1 second
+  }
+});
+
+document.querySelector('a-scene').setAttribute('lazy-load-models', '');
+</script>
+  </a-scene>
+</body>
+</html>
